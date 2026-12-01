@@ -1,8 +1,8 @@
-# compiled report (build from stable.typ with: typst compile stable.typ)
+# compiled report (build from main.typ with: typst compile main.typ)
 *.pdf
 
-# saved analysis (rebuild with: octave --no-gui --quiet stability_compute.m)
+# saved analysis (rebuild with: octave --no-gui --quiet src/stability_compute.m)
 *.mat
 
-# old single-file script, replaced by stability_compute.m and stability_plot.m
+# old single-file script, replaced by src/stability_compute.m and src/stability_plot.m
 stability_phase.m

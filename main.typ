@@ -95,13 +95,13 @@ At $b=0$, the eigenvalues at the origin ($k<0$) is imaginary with real part at z
 At $k=0$, the only fixed point is at the origin, with $lambda=0$ or $lambda=-b$. For $b<0$, the eigenvalue $-b$ is positive, so the origin is unstable. For $b>=0$, the eigenvalues do not decide.
 
 #figure(
-  image("fig_linearization.png", width: 100%),
+  image("output/fig_linearization.png", width: 100%),
   placement: auto,
   caption: [Phase portraits where the eigenvalues decide the stability.],
 )
 
 #figure(
-  image("fig_simulation.png", width: 75%),
+  image("output/fig_simulation.png", width: 75%),
   placement: auto,
   caption: [Phase portraits where the eigenvalues do not decide the stability.],
 )

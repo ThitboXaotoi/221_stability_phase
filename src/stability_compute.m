@@ -22,9 +22,9 @@
 %     definitions of stability and asymptotic stability.)
 % Software: GNU Octave (fsolve, eig, svd, ode45).
 %
-% Run (from this directory, takes several minutes):
-%   octave --no-gui --quiet stability_compute.m
-% Output: stability_analysis.mat (read by stability_plot.m), stability_results.txt
+% Run (from the repository root, takes several minutes):
+%   octave --no-gui --quiet src/stability_compute.m
+% Output (in output/): stability_analysis.mat (read by stability_plot.m), stability_results.txt
 
 1;  % script file, not a function file
 
@@ -32,6 +32,11 @@
 % k = 0); such runs either still converge or are rejected by the residual check.
 warning('off', 'Octave:singular-matrix');
 warning('off', 'Octave:nearly-singular-matrix');
+
+% results go to output/ next to src/, wherever the script is run from
+SRC_DIR = fileparts(mfilename('fullpath'));
+if isempty(SRC_DIR), SRC_DIR = pwd; end
+OUT_DIR = fullfile(SRC_DIR, '..', 'output');
 
 % ---- parameter values and window ----
 C.BS  = [-2.5, 0, 2.5];    % values of b
@@ -219,7 +224,8 @@ end
 % ---- main (set DEFINE_ONLY = 1 before source() to load the functions without running) ----
 if ~exist('DEFINE_ONLY', 'var') || ~DEFINE_ONLY
   R = compute_all(C, @(p, b, k) sim_test(p, b, k, C));
-  save('-v7', 'stability_analysis.mat', 'R', 'C');
-  write_results(R, 'stability_results.txt');
-  type('stability_results.txt');
+  if ~exist(OUT_DIR, 'dir'), mkdir(OUT_DIR); end
+  save('-v7', fullfile(OUT_DIR, 'stability_analysis.mat'), 'R', 'C');
+  write_results(R, fullfile(OUT_DIR, 'stability_results.txt'));
+  type(fullfile(OUT_DIR, 'stability_results.txt'));
 end

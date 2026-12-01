@@ -7,13 +7,18 @@
 % (ode45, RelTol 1e-7, AbsTol 1e-9), dashed eigendirections, filled (stable) / open
 % (unstable) fixed points.
 %
-% Run (from this directory, after stability_compute.m):
-%   QT_QPA_PLATFORM=offscreen octave --no-gui --quiet stability_plot.m
-% Output: fig_linearization.png, fig_simulation.png
+% Run (from the repository root, after stability_compute.m):
+%   QT_QPA_PLATFORM=offscreen octave --no-gui --quiet src/stability_plot.m
+% Output (in output/): fig_linearization.png, fig_simulation.png
 
 1;  % script file, not a function file
 
-load('stability_analysis.mat');   % R (results per (b, k)), C (method parameters, window)
+% inputs and figures live in output/ next to src/, wherever the script is run from
+SRC_DIR = fileparts(mfilename('fullpath'));
+if isempty(SRC_DIR), SRC_DIR = pwd; end
+OUT_DIR = fullfile(SRC_DIR, '..', 'output');
+
+load(fullfile(OUT_DIR, 'stability_analysis.mat'));   % R (results per (b, k)), C (method parameters, window)
 
 % ---- drawing parameters ----
 G.WIN  = C.WIN;            % plot window [-WIN, WIN]^2, the same window that was analyzed
@@ -305,5 +310,5 @@ for t = 1:2:numel(und)
   fig2{end+1} = und(t:min(t + 1, numel(und)));
 end
 
-make_figure(fig1, G, 'fig_linearization.png');
-make_figure(fig2, G, 'fig_simulation.png');
+make_figure(fig1, G, fullfile(OUT_DIR, 'fig_linearization.png'));
+make_figure(fig2, G, fullfile(OUT_DIR, 'fig_simulation.png'));
