@@ -1,0 +1,35 @@
+Computed fixed points, eigenvalues, and stability
+(numerical method and parameters: see the header of stability_compute.m)
+
+b = -2.5, k = 0.5
+  fixed point (+0.000000, +0.000000)  eigenvalues [-0.1861 2.686]  ->  saddle  [from eigenvalues: unstable]
+  fixed point (+0.707107, +0.000000)  eigenvalues [0.5 2]  ->  unstable node  [from eigenvalues: unstable]
+  fixed point (-0.707107, +0.000000)  eigenvalues [0.5 2]  ->  unstable node  [from eigenvalues: unstable]
+
+b = 0, k = 0.5
+  fixed point (+0.000000, +0.000000)  eigenvalues [0.7071 -0.7071]  ->  saddle  [from eigenvalues: unstable]
+  fixed point (+0.707107, +0.000000)  eigenvalues [0+1i 0-1i]  ->  center  [undecided by eigenvalues; simulation: stable]
+  fixed point (-0.707107, +0.000000)  eigenvalues [0+1i 0-1i]  ->  center  [undecided by eigenvalues; simulation: stable]
+
+b = 2.5, k = 0.5
+  fixed point (+0.000000, +0.000000)  eigenvalues [0.1861 -2.686]  ->  saddle  [from eigenvalues: unstable]
+  fixed point (+0.707107, +0.000000)  eigenvalues [-0.5 -2]  ->  stable node  [from eigenvalues: asym]
+  fixed point (-0.707107, +0.000000)  eigenvalues [-0.5 -2]  ->  stable node  [from eigenvalues: asym]
+
+b = -2.5, k = 0
+  fixed point (+0.000000, +0.000000)  eigenvalues [0 2.5]  ->  unstable  [from eigenvalues: unstable]
+
+b = 0, k = 0
+  fixed point (+0.000000, +0.000000)  eigenvalues [0 0]  ->  stable, not asympt. stable  [undecided by eigenvalues; simulation: stable]
+
+b = 2.5, k = 0
+  fixed point (+0.000000, +0.000000)  eigenvalues [0 -2.5]  ->  asymptotically stable  [undecided by eigenvalues; simulation: asym]
+
+b = -2.5, k = -0.5
+  fixed point (+0.000000, +0.000000)  eigenvalues [0.2192 2.281]  ->  unstable node  [from eigenvalues: unstable]
+
+b = 0, k = -0.5
+  fixed point (+0.000000, +0.000000)  eigenvalues [0+0.7071i 0-0.7071i]  ->  center  [undecided by eigenvalues; simulation: stable]
+
+b = 2.5, k = -0.5
+  fixed point (+0.000000, +0.000000)  eigenvalues [-0.2192 -2.281]  ->  stable node  [from eigenvalues: asym]
